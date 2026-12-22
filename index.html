@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TestPath</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
+<meta name="theme-color" content="#ffd400"><meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TestPath">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#141414,#f1f1ee);--mut:light-dark(#595959,#b0b0aa);--line:light-dark(#d9d9d4,#3b3e41);--soft:light-dark(#f4f4f0,#222528);--y:#ffd400;--red:light-dark(#c8102e,#ff6b78);--ok:light-dark(#11703c,#5fd08f);--warn:light-dark(#8a5200,#ffb84d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,46px)}h2{font-size:clamp(28px,5vw,36px)}h3{font-size:20px}p{margin:0;max-width:66ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:6px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:860px;margin:auto;padding-inline:16px}
+.b1{background:#141414;color:#fff;border:0;padding:12px 20px;font-weight:600}
+[data-theme=dark] main .b1{background:var(--y);color:#141414}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) main .b1{background:var(--y);color:#141414}}
+.b2{background:none;border:1.5px solid currentColor;padding:9px 16px;font-weight:600}
+.lk{background:none;border:0;padding:0 2px;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+a{color:inherit;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>.inchis header label,.inchis #q,.inchis #ex{display:none}#lac{max-width:460px;margin-top:0}#lac input{width:100%;height:58px;border:3px solid #141414;border-radius:6px;background:#fff;color:#141414;padding:0 14px;font-size:20px;letter-spacing:.04em;margin:8px 0 14px;text-transform:uppercase}</style></head><body class="inchis">
+<style>
+header{background:var(--y);color:#141414;padding:calc(18px + env(safe-area-inset-top)) 0 22px}
+header .r{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header :focus-visible{outline-color:#141414}
+#acasa{font-weight:700;text-decoration:none;font-size:18px}
+#intro{padding:20px 0 4px}#intro p{margin-top:8px;font-weight:500}
+#q{width:100%;height:58px;font-size:20px;padding:0 16px;border:3px solid #141414;border-radius:6px;background:#fff;color:#141414;margin-top:16px}
+#q::placeholder{color:#666}
+.ex{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+</style>
+<header><div class="w">
+<div class="r"><a id="acasa" href="#acasa">TestPath</a><span>Prototip, neverificat în atelier</span></div>
+<div id="intro"><h1>Ce face mașina sau ce vrei să măsori?</h1><p>Scrii simptomul, codul sau piesa. Măsori, introduci valoarea și afli ce urmează.</p></div>
+<label for="q" style="position:absolute;clip-path:inset(50%)">Caută</label>
+<input id="q" type="search" autocomplete="off" placeholder="simptom, cod sau piesă">
+<div class="ex" id="ex"></div>
+</div></header>
+<style>
+main{padding-block:26px 60px}
+main>section{margin-bottom:34px}
+.rows{border-top:1.5px solid var(--ink);margin-top:12px}
+.rows>button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px}
+.rows b{font-size:18px;font-weight:600;display:block}.rows small,.mut{color:var(--mut);font-size:15px}
+.rows>button:hover b{text-decoration:underline}
+.rows>button::after{content:"›";font-size:26px;line-height:1}
+.drum{display:flex;overflow-x:auto;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.drum li{flex:none}.drum button{background:var(--soft);border:0;padding:6px 12px;font-size:15px;text-align:left}
+.drum b{display:block;font-size:14px}
+.sig{background:light-dark(#fde8ea,#3d1b20);padding:14px 16px;border-radius:6px;margin:18px 0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px 30px;margin:22px 0}
+ol,ul{margin:8px 0 0;padding-left:22px}li{margin-bottom:7px;max-width:62ch}
+.fig{background:var(--soft);border-radius:6px;padding:12px;margin-top:18px}.fig svg{display:block;width:100%;height:auto;max-width:620px;margin:auto}
+svg text{font:600 20px Barlow,sans-serif;fill:var(--ink)}
+form{background:var(--y);color:#141414;border-radius:8px;padding:20px;margin-top:24px}
+form :focus-visible{outline-color:#141414}
+.cp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:14px 0}
+.cp label{font-weight:600;font-size:16px}
+.cp div{position:relative;margin-top:4px}
+.cp input,.cp select{width:100%;height:54px;border:2px solid #141414;border-radius:6px;background:#fff;color:#141414;padding:0 14px;font-size:20px}
+.cp select{font-size:17px}.cp input{padding-right:40px;font-variant-numeric:tabular-nums}
+.cp i{position:absolute;right:14px;top:13px;font-style:normal;font-weight:600}
+form .b1{background:#141414!important;color:#fff!important}
+.er{font-weight:600;margin-top:10px}
+#vd{margin-top:24px;scroll-margin-top:16px}#vd h2{margin:2px 0 8px}
+#vd .st{font-weight:700}.bun .st{color:var(--ok)}.atentie .st{color:var(--warn)}.defect .st{color:var(--red)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dom{margin:0;padding:0}.dom:last-child{border-bottom:1px solid var(--line)}.dom summary{font-size:19px;padding:14px 2px;min-height:52px}.dom .rows{margin:0 0 12px}
+details{border-top:1px solid var(--line);margin-top:26px;padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
+textarea,.txt{width:100%;border:1.5px solid var(--mut);border-radius:6px;background:var(--bg);padding:10px 12px;margin-top:4px;font-size:16px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0}
+.ap{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ap label{border:1.5px solid var(--mut);border-radius:6px;padding:9px 14px;display:flex;gap:8px;align-items:center;min-height:44px}
+.ap input{width:18px;height:18px;accent-color:var(--red)}
+</style>
+<main class="w" id="m"></main>
+<script src="lacat.js"></script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script></body></html>
