@@ -12,7 +12,7 @@ function cauta(q, lista) {
   return lista.map(x => {
     const tit = norm(x.titlu).split(" "), alt = norm(x.cauta || "").split(" "); let s = 0, gasit = 0;
     for (const t of ts) {
-      const p = tit.includes(t) ? 6 : alt.includes(t) ? 4 : t.length > 2 && tit.some(w => w.startsWith(t)) ? 5 : t.length > 2 && alt.some(w => w.startsWith(t)) ? 3
+      const p = tit.includes(t) ? 6 : t.length > 2 && tit.some(w => w.startsWith(t)) ? 5 : alt.includes(t) ? 4 : t.length > 2 && alt.some(w => w.startsWith(t)) ? 3
         : t.length > 4 && !/\d/.test(t) && [...tit, ...alt].some(w => w.length > 4 && aproape(t, w)) ? 2 : 0;
       if (p) gasit++; s += p;
     }
