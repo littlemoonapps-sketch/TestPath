@@ -14,7 +14,7 @@ function desen(l){ // schemă de conectare: baterie, alternator, aparat
   if(!l)return"";if(typeof l==="string")return DES[l]();if(l.k)return SCHEME[l.k](l);
   const P={bp:[92,70],bm:[92,150],ap:[478,70],ac:[478,150],ct:[478,110]},R="var(--red)",K="var(--ink)",cmd=l[0][0]==="ct";
   const fir=(c,d)=>`<path fill="none" stroke="${c}" stroke-width="4" d="${d}"/>`,pct=(p,c)=>`<circle cx="${P[p][0]}" cy="${P[p][1]}" r="8" fill="${c}"/>`;
-  const cutie=(x,t)=>`<rect x="${x-72}" y="246" width="144" height="46" rx="6" fill="#ffd400" stroke="#141414" stroke-width="2"/><text x="${x}" y="276" text-anchor="middle" style="fill:#141414">${t}</text>`;
+  const cutie=(x,t)=>`<rect x="${x-72}" y="246" width="144" height="46" rx="6" fill="#F39200" stroke="#141414" stroke-width="2"/><text x="${x}" y="276" text-anchor="middle" style="fill:#141414">${t}</text>`;
   let f;
   if(l.length>1)f=fir(R,"M92 70H138V232H170V246")+fir(K,"M478 70H440V206H230V246")+fir(R,"M92 150H112V219H380V246")+fir(K,"M478 150H460V232H440V246")+pct("bp",R)+pct("ap",K)+pct("bm",R)+pct("ac",K)+cutie(200,"V pe plus")+cutie(410,"V pe masă");
   else if(cmd)f=fir(R,"M478 110H450V224H330V246")+fir(K,"M92 150H116V224H266V246")+pct("ct",R)+pct("bm",K)+cutie(298,"Osciloscop");
@@ -26,11 +26,11 @@ const fg=(h,a,x)=>`<div class="fig"><svg viewBox="0 0 600 ${h}" role="img" aria-
 const tx=(x,y,t,a="middle",c="var(--ink)")=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
 const ln=(d,c="var(--ink)",w=4)=>`<path fill="none" stroke="${c}" stroke-width="${w}" d="${d}"/>`;
 const bat=(y=50)=>`<rect x="6" y="${y}" width="96" height="120" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>${tx(50,y+67,"Baterie")}${tx(86,y+27,"+")}${tx(86,y+107,"−")}`;
-const gal=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="46" rx="6" fill="#ffd400" stroke="#141414" stroke-width="2"/>${tx(x+w/2,y+30,t,"middle","#141414")}`;
+const gal=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="46" rx="6" fill="#F39200" stroke="#141414" stroke-width="2"/>${tx(x+w/2,y+30,t,"middle","#141414")}`;
 const DES={
  cleste:()=>fg(250,"Cleștele pe cablul de minus al bateriei",bat()+ln("M102 70H440")+ln("M102 150H440")+`<rect x="440" y="50" width="150" height="120" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`+tx(515,104,"Mașina")+tx(515,130,"adormită")+`<ellipse cx="260" cy="150" rx="20" ry="36" fill="none" stroke="var(--red)" stroke-width="8"/>`+ln("M260 186V198","var(--red)")+gal(190,198,140,"Clește, mA")+tx(310,137,"toate firele","start")),
  siguranta:()=>fg(250,"Sondele pe cele două puncte de test ale siguranței",tx(300,24,"Siguranța rămâne la locul ei")+ln("M40 110H190M410 110H560")+tx(100,96,"alimentare")+tx(500,96,"consumator")+`<path d="M190 60H410V120H380V150H340V120H260V150H220V120H190Z" fill="light-dark(#f3b8bd,#6b2a32)" stroke="var(--ink)" stroke-width="2"/><rect x="222" y="66" width="22" height="12" fill="var(--ink)"/><rect x="356" y="66" width="22" height="12" fill="var(--ink)"/>`+tx(300,102,"10")+ln("M233 72V46H160V212H228","var(--red)")+ln("M367 72V46H440V212H372")+gal(228,190,144,"mV")),
- fir:()=>fg(270,"Firul testat între baterie și bec, cu voltmetrul pe bec",bat()+ln("M102 70H190")+tx(300,40,"firul testat, liber la ambele capete")+ln("M190 70H410","var(--red)",8)+ln("M410 70H470V84")+`<circle cx="470" cy="112" r="28" fill="#ffd400" stroke="var(--ink)" stroke-width="2"/>`+ln("M452 94L488 130M488 94L452 130","#141414",2.5)+tx(520,104,"bec","start")+tx(520,126,"21 W","start")+ln("M470 140V150H102")+ln("M440 70V180H330V206","var(--red)",3)+ln("M470 150V206H440",undefined,3)+gal(280,206,160,"V la bec"))};
+ fir:()=>fg(270,"Firul testat între baterie și bec, cu voltmetrul pe bec",bat()+ln("M102 70H190")+tx(300,40,"firul testat, liber la ambele capete")+ln("M190 70H410","var(--red)",8)+ln("M410 70H470V84")+`<circle cx="470" cy="112" r="28" fill="#F39200" stroke="var(--ink)" stroke-width="2"/>`+ln("M452 94L488 130M488 94L452 130","#141414",2.5)+tx(520,104,"bec","start")+tx(520,126,"21 W","start")+ln("M470 140V150H102")+ln("M440 70V180H330V206","var(--red)",3)+ln("M470 150V206H440",undefined,3)+gal(280,206,160,"V la bec"))};
 // semnale generate din biți proprii, nu copiate după o captură
 const biti=(b,x,w,sus,jos)=>[...b].map((c,i)=>`H${(x+i*w).toFixed(1)}V${c==="1"?sus:jos}`).join("")+`H${(x+b.length*w).toFixed(1)}`;
 const FIG={...GRAFICE,unda,
@@ -46,9 +46,9 @@ function unda(){ // redresare trifazată: cea mai pozitivă fază minus cea mai 
 const drum=()=>S.drum.length?`<ol class="drum" aria-label="Pașii făcuți">${S.drum.map(d=>`<li style="margin:0"><button data-go="${d.id}">${esc(d.titlu)}<b>${esc(d.rez)}</b></button></li>`).join("")}</ol>`:"";
 const rand=x=>`<button data-go="${x.id}"${x.tr?` data-tr="${esc(x.tr)}"`:""}><span><b>${esc(x.titlu)}</b><small>${esc(x.tip)}</small></span></button>`;
 
-function acasa(){
+function toate(){
   m.innerHTML=(S.drum.length?`<section><h3>Lucrare începută</h3><p class="mut">${esc(S.masina||"Mașină fără nume")}, ${S.drum.length===1?"un pas făcut":S.drum.length+" pași făcuți"}</p><div class="act"><button class="b1" data-go="${S.drum.at(-1).n}">Continuă</button><button class="b2" data-a="nou">Începe alta</button></div></section>`:"")+
-  `<section><h2>Trasee de diagnostic</h2><div class="rows">${TRASEE.map(t=>rand({...t,tip:t.d})).join("")}</div></section>
+  `<section><p class="mut" style="margin-bottom:14px">Prototip, neverificat în atelier.</p><h2>Trasee de diagnostic</h2><div class="rows">${TRASEE.map(t=>rand({...t,tip:t.d})).join("")}</div></section>
   <section><h2>Toate fișele, pe domenii</h2><p class="mut" style="margin-top:6px">${FISE.length} de fișe. Sau scrie în căutare.</p><div style="margin-top:12px">${[...new Set(FISE.map(f=>f.dom||BAZA))].map(d=>{const l=FISE.filter(f=>(f.dom||BAZA)===d);return `<details class="dom"><summary>${d} <span class="mut">${l.length}</span></summary><div class="rows">${l.map(f=>rand({...f,tip:f.scop})).join("")}</div></details>`}).join("")}</div></section>
   <section><fieldset><legend><h3>Aparatele mele</h3></legend><p class="mut">Fișele îți spun când lipsește ceva.</p><div class="ap">${Object.entries(APARATE).map(([k,t])=>`<label><input type="checkbox" id="ap-${k}" data-ap="${k}" ${S.are.includes(k)?"checked":""}>${t}</label>`).join("")}</div></fieldset></section>
   <section><h3>Pentru dezvoltarea ghidului</h3><p class="mut" style="margin-top:6px">${S.lucrari.length} din 3 mașini de probă încheiate. ${S.lipsa.length?"Căutări fără răspuns: "+S.lipsa.map(esc).join(", ")+".":"Nicio căutare fără răspuns."} Datele rămân doar în acest browser.</p>${S.lucrari.length||S.lipsa.length?'<div class="act"><button class="b2" data-a="tot">Copiază tot</button></div>':""}</section>`}
@@ -84,11 +84,10 @@ function raport(d=S){return [`Diagnoză: ${d.tr||"măsurători separate"}`,`Maș
 function final(f){m.innerHTML=drum()+`<h2>${f.titlu}</h2><p style="margin-top:8px">${f.d}</p><ol style="margin-top:16px">${f.lista.map(p=>`<li>${p}</li>`).join("")}</ol><p style="margin-top:14px"><b>Înainte să predai mașina:</b> cauza găsită explică reclamația clientului? Reprodu condițiile în care apărea.</p><div class="act"><button class="b1" data-go="${f.refa==="*"?ultima():f.refa}">${f.refaT||"Refă testul după reparație"}</button>${f.alt?`<button class="b2" data-go="${f.alt[0]}">${f.alt[1]}</button>`:""}<button class="b2" data-a="raport">Copiază raportul</button></div>
   <section style="margin-top:34px"><h3>Încheie lucrarea</h3><label for="mas" style="display:block;margin-top:12px">Mașina<input class="txt" id="mas" data-t="masina" value="${esc(S.masina)}" placeholder="Marcă, motor, an"></label><label for="par" style="display:block;margin-top:12px">Cum a fost ghidul?<select class="txt" id="par" data-t="parere">${["","M-a ajutat","M-a încurcat","O valoare nu se potrivește"].map(o=>`<option ${o===S.parere?"selected":""} value="${o}">${o||"Alege"}</option>`).join("")}</select></label><label for="not" style="display:block;margin-top:12px">Observații<textarea id="not" rows="3" data-t="nota" placeholder="Ce ai găsit de fapt, ce lipsește">${esc(S.nota)}</textarea></label><div class="act"><button class="b1" data-a="gata" data-c="${esc(f.titlu)}">Salvează și închide</button></div></section>`}
 
-function arata(){const h=location.hash.slice(1)||"acasa",a=h==="acasa";$("#intro").hidden=!a;$("#ex").hidden=!a;$("#q").value="";
-  if(h==="traseu")start();else if(fisa(h))carte(fisa(h));else if(fin(h))final(fin(h));else acasa();scrollTo(0,0)}
+function arata(){const h=location.hash.slice(1)||"acasa",f=fisa(h)||fin(h)||h==="traseu"||h==="toate";document.body.dataset.v=f?"pagina":"acasa";$("#q").value="";
+  if(h==="traseu")start();else if(h==="toate")toate();else if(fisa(h))carte(fisa(h));else if(fin(h))final(fin(h));else m.innerHTML="";scrollTo(0,0)}
 async function copie(t,b){const v=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copiat"}catch{let z=$("#cop");if(!z){b.parentNode.insertAdjacentHTML("afterend",'<textarea id="cop" rows="8" readonly aria-label="Text de copiat"></textarea>');z=$("#cop")}z.value=t;z.select();return}setTimeout(()=>b.textContent=v,1600)}
-$("#ex").innerHTML=["nu trage","P0420","retur injectoare","CAN","clima nu răcește"].map(t=>`<button class="lk" data-q="${t}">${t}</button>`).join("");
-$("#q").oninput=e=>{const q=e.target.value.trim();q?rezultate(q):arata()};
+$("#q").oninput=e=>{const q=e.target.value.trim();if(q){document.body.dataset.v="pagina";rezultate(q)}else arata()};
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.q){$("#q").value=d.q;rezultate(d.q)}
   else if(d.go){if(d.tr){if(S.tr!==d.tr&&S.drum.length)S.drum=[];S.tr=d.tr;tine()}mergi(d.go)}
@@ -97,7 +96,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   else if(d.a==="lipsa"){const q=$("#q").value.trim();if(!S.lipsa.includes(q))S.lipsa.push(q);tine();b.textContent="Notat";b.disabled=true}
   else if(d.a==="raport")copie(raport(),b);
   else if(d.a==="tot")copie(S.lucrari.map(raport).join("\n\n")+(S.lipsa.length?"\n\nCăutări fără răspuns: "+S.lipsa.join(", "):""),b);
-  else if(d.a==="gata"){S.lucrari.push({tr:S.tr,drum:S.drum,masina:S.masina,nota:S.nota,parere:S.parere,concluzie:d.c});Object.assign(S,gol());tine();mergi("acasa")}});
+  else if(d.a==="gata"){S.lucrari.push({tr:S.tr,drum:S.drum,masina:S.masina,nota:S.nota,parere:S.parere,concluzie:d.c});Object.assign(S,gol());tine();mergi("toate")}});
 const camp=e=>{const d=e.target.dataset;if(d.t){S[d.t]=e.target.value;tine()}if(d.ap){S.are=e.target.checked?[...new Set([...S.are,d.ap])]:S.are.filter(x=>x!==d.ap);tine()}};
 document.addEventListener("input",camp);document.addEventListener("change",camp);
 addEventListener("hashchange",arata);

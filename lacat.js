@@ -7,7 +7,7 @@ const deschide=async k=>{const b=await ia();return new TextDecoder().decode(awai
 const pune=t=>{const s=document.createElement("script");s.textContent=t;document.body.append(s)};
 const incarca=f=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=f;s.onload=ok;s.onerror=no;document.body.append(s)});
 const porneste=async t=>{pune(t);await incarca("engine.js");document.body.classList.remove("inchis");await incarca("app.js")};
-const cere=()=>{m.innerHTML='<form id="lac"><label for="cod"><h3>Cod de acces</h3></label><input id="cod" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><button class="b1">Deschide</button><p class="er" id="lm" role="alert"></p></form>';
+const cere=()=>{m.innerHTML='<form id="lac"><input id="cod" aria-label="Cod de acces" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Cod de acces"><button class="b1">Deschide</button><p class="er" id="lm" role="alert"></p></form>';
  const f=document.querySelector("#lac"),e=document.querySelector("#lm"),b=f.querySelector("button");
  f.onsubmit=async ev=>{ev.preventDefault();e.textContent="Se verifică…";b.disabled=true;let t,k;
   try{await ia();k=await cheie(document.querySelector("#cod").value.toUpperCase().replace(/[^A-Z0-9]/g,""));t=await deschide(k)}

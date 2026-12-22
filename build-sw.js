@@ -1,5 +1,5 @@
 // Rulează după orice modificare: node build-sw.js
-const fs=require("fs"),c=require("crypto"),F=["date.enc","index.html","manifest.webmanifest",...fs.readdirSync(".").filter(f=>/\.(js|css)$/.test(f)&&!/^(sw|build-sw)\.js$/.test(f)),...["icons","fonts"].flatMap(d=>fs.readdirSync(d).filter(f=>/\.(png|woff2)$/.test(f)).map(f=>d+"/"+f))];
+const fs=require("fs"),c=require("crypto"),F=["date.enc","index.html","manifest.webmanifest",...fs.readdirSync(".").filter(f=>/\.(js|css)$/.test(f)&&!/^(sw|build-sw)\.js$/.test(f)),...["icons","fonts"].flatMap(d=>fs.readdirSync(d).filter(f=>/\.(png|svg|woff2)$/.test(f)).map(f=>d+"/"+f))];
 const h=c.createHash("sha1");F.forEach(f=>h.update(fs.readFileSync(f)));
 fs.writeFileSync("sw.js",`// generat de build-sw.js
 const P="testpath-",C=P+"${h.digest("hex").slice(0,10)}",F=${JSON.stringify(["./",...F])};
