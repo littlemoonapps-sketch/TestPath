@@ -1,7 +1,7 @@
 {
 const $=s=>document.querySelector(s),m=$("#m"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const ultima=()=>S.drum.filter(d=>fisa(d.id)).at(-1)?.id||"acasa";const fisa=id=>FISE.find(f=>f.id===id),fin=id=>FINALE.find(f=>f.id===id),ro=n=>String(n).replace(".",",");
-const BAZA="Baterie, încărcare, fire";const NV={bun:"Bun",atentie:"Atenție",defect:"Problemă"};
+const BAZA="Baterie, încărcare, fire";const NV={bun:"✓ Bun",atentie:"! Atenție",defect:"✕ Problemă"};
 const LISTA=[...TRASEE.map(t=>({...t,tip:"Traseu. "+t.d})),...FISE.map(f=>({...f,tip:f.scop})),...CODURI.map(([c,t,n="traseu"])=>({id:n,titlu:c+": "+t,tr:TRASEE.find(x=>x.id===n)?.tr,tip:n==="traseu"?"Deschide traseul „"+TRASEE[0].titlu+"”":"Deschide fișa „"+fisa(n).titlu+"”"}))];
 let S={drum:[],masina:"",nota:"",parere:"",are:["multimetru","osciloscop","powerprobe","tester"],lucrari:[],lipsa:[]};
 const gol=()=>({tr:"",drum:[],masina:"",nota:"",parere:""});
@@ -23,13 +23,13 @@ function desen(l){ // schemă de conectare: baterie, alternator, aparat
   <rect x="6" y="40" width="86" height="140" rx="6" fill="var(--bg)" stroke="${K}" stroke-width="2"/><text x="46" y="117" text-anchor="middle">Baterie</text><text x="76" y="77" text-anchor="middle">+</text><text x="76" y="157" text-anchor="middle">−</text>
   <rect x="478" y="40" width="118" height="140" rx="30" fill="var(--bg)" stroke="${K}" stroke-width="2"/><text x="537" y="68" text-anchor="middle">B+</text><text x="537" y="${cmd?96:117}" text-anchor="middle">Alternator</text>${cmd?'<text x="537" y="124" text-anchor="middle">comandă</text>':""}<text x="537" y="158" text-anchor="middle">carcasă</text>${f}</svg></div>`}
 const fg=(h,a,x)=>`<div class="fig"><svg viewBox="0 0 600 ${h}" role="img" aria-label="${a}">${x}</svg></div>`;
-const tx=(x,y,t,a="middle",c="var(--ink)")=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+const tx=(x,y,t,a="middle",c="var(--ink)")=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c==="var(--red)"?"var(--redt)":c}">${t}</text>`;
 const ln=(d,c="var(--ink)",w=4)=>`<path fill="none" stroke="${c}" stroke-width="${w}" d="${d}"/>`;
 const bat=(y=50)=>`<rect x="6" y="${y}" width="96" height="120" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>${tx(50,y+67,"Baterie")}${tx(86,y+27,"+")}${tx(86,y+107,"−")}`;
 const gal=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="46" rx="6" fill="#F39200" stroke="#141414" stroke-width="2"/>${tx(x+w/2,y+30,t,"middle","#141414")}`;
 const DES={
  cleste:()=>fg(250,"Cleștele pe cablul de minus al bateriei",bat()+ln("M102 70H440")+ln("M102 150H440")+`<rect x="440" y="50" width="150" height="120" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`+tx(515,104,"Mașina")+tx(515,130,"adormită")+`<ellipse cx="260" cy="150" rx="20" ry="36" fill="none" stroke="var(--red)" stroke-width="8"/>`+ln("M260 186V198","var(--red)")+gal(190,198,140,"Clește, mA")+tx(310,137,"toate firele","start")),
- siguranta:()=>fg(250,"Sondele pe cele două puncte de test ale siguranței",tx(300,24,"Siguranța rămâne la locul ei")+ln("M40 110H190M410 110H560")+tx(100,96,"alimentare")+tx(500,96,"consumator")+`<path d="M190 60H410V120H380V150H340V120H260V150H220V120H190Z" fill="light-dark(#f3b8bd,#6b2a32)" stroke="var(--ink)" stroke-width="2"/><rect x="222" y="66" width="22" height="12" fill="var(--ink)"/><rect x="356" y="66" width="22" height="12" fill="var(--ink)"/>`+tx(300,102,"10")+ln("M233 72V46H160V212H228","var(--red)")+ln("M367 72V46H440V212H372")+gal(228,190,144,"mV")),
+ siguranta:()=>fg(250,"Sondele pe cele două puncte de test ale siguranței",tx(300,24,"Siguranța rămâne la locul ei")+ln("M40 110H190M410 110H560")+tx(100,96,"alimentare")+tx(500,96,"consumator")+`<path d="M190 60H410V120H380V150H340V120H260V150H220V120H190Z" fill="light-dark(#ffe0b3,#5a3600)" stroke="var(--ink)" stroke-width="2"/><rect x="222" y="66" width="22" height="12" fill="var(--ink)"/><rect x="356" y="66" width="22" height="12" fill="var(--ink)"/>`+tx(300,102,"10")+ln("M233 72V46H160V212H228","var(--red)")+ln("M367 72V46H440V212H372")+gal(228,190,144,"mV")),
  fir:()=>fg(270,"Firul testat între baterie și bec, cu voltmetrul pe bec",bat()+ln("M102 70H190")+tx(300,40,"firul testat, liber la ambele capete")+ln("M190 70H410","var(--red)",8)+ln("M410 70H470V84")+`<circle cx="470" cy="112" r="28" fill="#F39200" stroke="var(--ink)" stroke-width="2"/>`+ln("M452 94L488 130M488 94L452 130","#141414",2.5)+tx(520,104,"bec","start")+tx(520,126,"21 W","start")+ln("M470 140V150H102")+ln("M440 70V180H330V206","var(--red)",3)+ln("M470 150V206H440",undefined,3)+gal(280,206,160,"V la bec"))};
 // semnale generate din biți proprii, nu copiate după o captură
 const biti=(b,x,w,sus,jos)=>[...b].map((c,i)=>`H${(x+i*w).toFixed(1)}V${c==="1"?sus:jos}`).join("")+`H${(x+b.length*w).toFixed(1)}`;

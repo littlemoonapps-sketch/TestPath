@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111111" media="(prefers-color-scheme:dark)"><meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TestPath">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111111);--ink:light-dark(#141414,#f1f1ee);--mut:light-dark(#595959,#b0b0aa);--line:light-dark(#d9d9d4,#3b3e41);--soft:light-dark(#f4f4f0,#222528);--y:#F39200;--red:light-dark(#c8102e,#ff6b78);--ok:light-dark(#11703c,#5fd08f);--warn:light-dark(#8a5200,#ffb84d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111111);--ink:light-dark(#141414,#f1f1ee);--mut:light-dark(#595959,#b0b0aa);--line:light-dark(#d9d9d4,#3b3e41);--soft:light-dark(#f4f4f0,#222528);--y:#F39200;--red:#F39200;--redt:light-dark(#ad5c00,#F39200)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -17,9 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:24px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .w{max-width:860px;margin:auto;padding-inline:16px}
-.b1{background:#141414;color:#fff;border:0;padding:12px 20px;font-weight:600}
-[data-theme=dark] main .b1{background:var(--y);color:#141414}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) main .b1{background:var(--y);color:#141414}}
+.b1{background:var(--y);color:#111;border:0;padding:12px 20px;font-weight:600}
 .b2{background:none;border:1.5px solid currentColor;padding:9px 16px;font-weight:600}
 .lk{background:none;border:0;padding:0 2px;text-decoration:underline;text-underline-offset:3px;font-weight:500}
 a{color:inherit;text-underline-offset:3px}
@@ -60,23 +58,22 @@ main>section{margin-bottom:34px}
 .drum{display:flex;overflow-x:auto;gap:8px;margin:0 0 20px;padding:0;list-style:none}
 .drum li{flex:none}.drum button{background:var(--soft);border:0;padding:6px 12px;font-size:15px;text-align:left}
 .drum b{display:block;font-size:14px}
-.sig{background:light-dark(#fde8ea,#3d1b20);padding:14px 16px;border-radius:6px;margin:18px 0}
+.sig{background:#111;color:#fff;border:2px solid #F39200;padding:14px 16px;border-radius:14px;margin:18px 0}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px 30px;margin:22px 0}
 ol,ul{margin:8px 0 0;padding-left:22px}li{margin-bottom:7px;max-width:62ch}
-.fig{background:var(--soft);border-radius:6px;padding:12px;margin-top:18px}.fig svg{display:block;width:100%;height:auto;max-width:620px;margin:auto}
+.sig b{color:#F39200}
+.fig{background:var(--soft);border-radius:14px;padding:12px;margin-top:18px}.fig svg{display:block;width:100%;height:auto;max-width:620px;margin:auto}
 svg text{font:600 20px Figtree,sans-serif;fill:var(--ink)}
-form{background:var(--y);color:#141414;border-radius:8px;padding:20px;margin-top:24px}
-form :focus-visible{outline-color:#141414}
+form{background:var(--soft);border:2px solid var(--ink);border-radius:18px;padding:20px;margin-top:24px}
 .cp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:14px 0}
 .cp label{font-weight:600;font-size:16px}
 .cp div{position:relative;margin-top:4px}
-.cp input,.cp select{width:100%;height:54px;border:2px solid #141414;border-radius:6px;background:#fff;color:#141414;padding:0 14px;font-size:20px}
+.cp input,.cp select{width:100%;height:54px;border:2px solid var(--mut);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:20px}
 .cp select{font-size:17px}.cp input{padding-right:40px;font-variant-numeric:tabular-nums}
 .cp i{position:absolute;right:14px;top:13px;font-style:normal;font-weight:600}
-form .b1{background:#141414!important;color:#fff!important}
 .er{font-weight:600;margin-top:10px}
 #vd{margin-top:24px;scroll-margin-top:16px}#vd h2{margin:2px 0 8px}
-#vd .st{font-weight:700}.bun .st{color:var(--ok)}.atentie .st{color:var(--warn)}.defect .st{color:var(--red)}
+#vd .st{font-weight:700}#vd .st{display:inline-block;border-radius:20px;padding:3px 14px;margin-bottom:6px;border:2px solid var(--ink)}#vd.atentie .st{border-color:#F39200;color:var(--redt)}#vd.defect .st{border-color:#F39200;background:#F39200;color:#111}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .dom{margin:0;padding:0}.dom:last-child{border-bottom:1px solid var(--line)}.dom summary{font-size:19px;padding:14px 2px;min-height:52px}.dom .rows{margin:0 0 12px}
 details{border-top:1px solid var(--line);margin-top:26px;padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
@@ -86,4 +83,4 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0}
 .ap input{width:18px;height:18px;accent-color:var(--red)}
 </style>
 <main class="w" id="m"></main>
-<script src="lacat.js"></script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script></body></html>
+<script src="lacat.js"></script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
